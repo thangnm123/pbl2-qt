@@ -1,0 +1,533 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>book_show</class>
+ <widget class="QDialog" name="book_show">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>464</width>
+    <height>470</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog#book_show {
+    background-color: #191919; /* Nền đen sâu */
+
+}QDialog#book_show QLabel {
+    color: #F0F0F0;
+
+    font-size: 17pt;
+}
+QDialog#book_show QLineEdit {
+    background-color: #ffffff; 
+    color: #191919;
+    border: 1px solid #444;
+    border-radius: 4px; 
+    padding: 6px 10px;
+    selection-background-color: #007bff; /* Xanh tươi tắn */
+	font-size:17;
+
+}
+QDialog#book_show  QLineEdit:placeholder {
+    color: #AAB7B8; /* Đặt màu Xám nhạt (nhìn chuyên nghiệp hơn màu đen thuần) */
+    opacity: 1;
+}
+
+QDialog#book_show QDateEdit {
+    background-color: #FFFFFF; 
+    color: #191919;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px; 
+	 padding: 8px 10px;
+    selection-background-color: #007bff;
+	font-size:17;
+}
+
+QDialog#book_show QDateEdit:focus {
+    border: 1px solid #007bff; 
+    background-color: #FFFFFF;
+}
+
+QDialog#book_show QLineEdit:focus {
+    border: 1px solid #0099FF; 
+
+}
+</string>
+  </property>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>290</x>
+     <y>420</y>
+     <width>116</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px; 
+    font-size: 15pt;
+    font-weight: 600;
+    min-width: 80px;
+}
+
+/* Nút Chính (OK/Lưu) */
+QPushButton#pushButton { 
+    background-color: #007bff; /* Xanh tươi tắn */
+    color: white;              /* Chữ trắng */
+    
+}
+
+QPushButton#pushButton:hover {
+    background-color: #0069d9;
+	border: 1px solid #CCCCCC;	
+}
+
+/* Nút Phụ (Cancel/Hủy Bỏ) */
+QPushButton#pushButton_2 { 
+    background-color: #E0E0E0; /* Màu xám RẤT NHẠT/SÁNG */
+    color: #191919;            /* Chữ TỐI/ĐEN */
+    
+}
+
+QPushButton#pushButton_2	:hover {
+    background-color: #CCCCCC;
+    border: 1px solid #191919;
+}</string>
+   </property>
+   <property name="text">
+    <string>Ok</string>
+   </property>
+   <property name="autoDefault">
+    <bool>false</bool>
+   </property>
+   <property name="default">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_7">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>340</y>
+     <width>71</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Date:</string>
+   </property>
+  </widget>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>230</y>
+     <width>361</width>
+     <height>2</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame {
+    /* Màu đen sâu của nền */
+    background-color: transparent; 
+    
+    /* Thiết lập màu sắc và độ dày của đường kẻ */
+    border: none;
+    border-top: 1px solid #555; /* Đường kẻ mỏng, màu xám nhạt */
+    
+    /* Đảm bảo nó không chiếm quá nhiều không gian theo chiều dọc */
+    min-height: 1px;
+    max-height: 1px;
+}</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>60</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="placeholderText">
+    <string/>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_2">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>100</y>
+     <width>81</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_3">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>140</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_3">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>150</y>
+     <width>71</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Author:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_4">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>190</y>
+     <width>41</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>NXB:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_5">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>260</y>
+     <width>61</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Price:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_5">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>250</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_6">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>290</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_6">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>300</y>
+     <width>71</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Quanlity:</string>
+   </property>
+  </widget>
+  <widget class="QDateEdit" name="date_book">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>330</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>60</y>
+     <width>41</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true"/>
+   </property>
+   <property name="text">
+    <string>Title:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>100</y>
+     <width>31</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ID:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_4">
+   <property name="geometry">
+    <rect>
+     <x>120</x>
+     <y>180</y>
+     <width>291</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_2">
+   <property name="geometry">
+    <rect>
+     <x>160</x>
+     <y>420</y>
+     <width>118</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: #AAAAAA; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: #191919; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+    border: 1px solid #777777; 
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 8px; 
+    padding: 8px 18px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+    /* Màu nền: Xám đậm hơn */
+    background-color: #777777; 
+    
+    /* Chuyển màu chữ sang trắng để tăng độ tương phản trên nền đậm */
+    color: white; 
+    
+    /* Viền khi hover: Màu tối hẳn để nổi bật */
+    border: 1px solid #555555;
+}</string>
+   </property>
+   <property name="text">
+    <string>Cancel</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="spinBox">
+   <property name="geometry">
+    <rect>
+     <x>330</x>
+     <y>380</y>
+     <width>41</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QSpinBox::up-button, QSpinBox::down-button {
+    width: 0px; 
+    height: 0px;
+    border: none;
+    background: transparent;
+    image: none;
+    subcontrol-position: none; 
+}
+QSpinBox {
+    /* Màu nền (Background) */
+    background-color: #212121; /* Xám rất đậm, gần đen */
+    
+    /* Màu chữ (Text) */
+    color: white; 
+    
+    /* Viền (Border) - Tùy chọn, nên dùng màu xám đậm để phù hợp */
+
+    
+    /* Bo góc nhẹ */
+
+    
+    /* Padding (Tùy chọn) */
+
+}
+QSpinBox {
+    /* Kích thước và màu sắc của Ô nhập liệu chính (số &quot;1&quot;) */
+    background-color: white;       /* Nền trắng */
+    color: #1E1E1E;                /* Chữ màu đen xám */
+    border: 1px solid #CCCCCC;     /* Viền xám mỏng */
+    border-radius: 6px;            /* Bo góc theo hình */
+    
+    font-size: 14pt;
+    font-weight: 500;
+    text-align: center;            /* Căn giữa số &quot;1&quot; */
+    
+    /* Thiết lập padding để điều chỉnh kích thước hiển thị */
+
+   
+    padding-left: 7px;
+
+}</string>
+   </property>
+   <property name="maximum">
+    <number>1000</number>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_increa">
+   <property name="geometry">
+    <rect>
+     <x>290</x>
+     <y>380</y>
+     <width>31</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    /* --- 1. TRẠNG THÁI MẶC ĐỊNH --- */
+    background-color: #36454F; /* Màu nền xám đậm */
+    color: white;              /* Chữ màu trắng */
+    border: none;              /* KHÔNG VIỀN */
+    border-radius: 4px;       /* Tạo hình tròn (đối với kích thước 30x30) */
+    
+    font-size: 16pt;               
+    font-weight: bold;
+    text-align: center;
+    
+    width: 30px;               /* Kích thước phải bằng nhau */
+    height: 30px;              
+
+}
+
+/* --- 2. KHI DI CHUỘT QUA (Hover) --- */
+QPushButton:hover, {
+    background-color: #4F5E6B; /* Sáng hơn một chút */
+
+}
+
+/* --- 3. KHI NHẤN GIỮ CHUỘT (Active/Pressed) --- */
+</string>
+   </property>
+   <property name="text">
+    <string>+</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_decrea">
+   <property name="geometry">
+    <rect>
+     <x>380</x>
+     <y>380</y>
+     <width>31</width>
+     <height>20</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QPushButton {
+    /* --- 1. TRẠNG THÁI MẶC ĐỊNH --- */
+    background-color: #36454F; /* Màu nền xám đậm */
+    color: white;              /* Chữ màu trắng */
+    border: none;              /* KHÔNG VIỀN */
+    border-radius: 4px;       /* Tạo hình tròn (đối với kích thước 30x30) */
+    
+    font-size: 16pt;               
+    font-weight: bold;
+    text-align: center;
+    
+    width: 30px;               /* Kích thước phải bằng nhau */
+    height: 30px;              
+
+}
+
+/* --- 2. KHI DI CHUỘT QUA (Hover) --- */
+QPushButton:hover, {
+    background-color: #4F5E6B; /* Sáng hơn một chút */
+
+}
+
+/* --- 3. KHI NHẤN GIỮ CHUỘT (Active/Pressed) --- */
+</string>
+   </property>
+   <property name="text">
+    <string>-</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections>
+  <connection>
+   <sender>pushButton_increa</sender>
+   <signal>clicked()</signal>
+   <receiver>spinBox</receiver>
+   <slot>stepUp()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>312</x>
+     <y>397</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>348</x>
+     <y>395</y>
+    </hint>
+   </hints>
+  </connection>
+  <connection>
+   <sender>pushButton_decrea</sender>
+   <signal>clicked()</signal>
+   <receiver>spinBox</receiver>
+   <slot>stepDown()</slot>
+   <hints>
+    <hint type="sourcelabel">
+     <x>392</x>
+     <y>388</y>
+    </hint>
+    <hint type="destinationlabel">
+     <x>358</x>
+     <y>389</y>
+    </hint>
+   </hints>
+  </connection>
+ </connections>
+</ui>

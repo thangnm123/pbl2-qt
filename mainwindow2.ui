@@ -1,0 +1,400 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow2</class>
+ <widget class="QMainWindow" name="MainWindow2">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1276</width>
+    <height>710</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>MainWindow</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow {
+    background-color: white; 
+    /* HOẶC dùng mã Hex: */
+    /* background-color: #FFFFFF; */
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QFrame" name="sidebarFrame">
+    <property name="geometry">
+     <rect>
+      <x>-2</x>
+      <y>71</y>
+      <width>201</width>
+      <height>641</height>
+     </rect>
+    </property>
+    <property name="maximumSize">
+     <size>
+      <width>1000</width>
+      <height>16777215</height>
+     </size>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Áp dụng cho QFrame có objectName là 'sidebarFrame' */
+QFrame#sidebarFrame {
+    /* Màu nền trắng tuyền */
+    background-color: white; 
+    /* HOẶC dùng mã Hex: */
+    /* background-color: #FFFFFF; */
+    
+    /* Tùy chọn: Thêm viền mỏng (xám nhạt) để phân biệt với nền cửa sổ nếu cần */
+  
+border:none;
+border-right:1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+
+
+}
+
+/* Hoặc áp dụng cho tất cả QFrame */
+QFrame {
+    background-color: white;
+}
+
+
+/* Style mặc định (Default State) */
+QFrame#sidebarFrame QPushButton {
+    /* 1. NỀN TRONG SUỐT (Không màu) */
+    background: transparent; 
+    
+    /* 2. Màu chữ mặc định (Xám đậm) */
+    color: #4A4A4A; 
+    
+    /* 3. Loại bỏ viền thừa */
+   border: none;
+    
+    /* 4. Đảm bảo text và icon được căn trái (như thiết kế mẫu) */
+    text-align: left;
+    padding: 10px 15px; /* Giữ padding để nút có kích thước hợp lý */
+}
+
+/* Style khi Di chuột qua (Hover State) */
+QFrame#sidebarFrame QPushButton:hover {
+    /* MÀU NỀN XANH LÁ CÂY NHẠT (Tương tự màu trong thiết kế mẫu) */
+    background-color: #E3F2DF; 
+    
+    /* Tùy chọn: Đặt màu chữ đậm hơn hoặc màu xanh lá cây */
+    color: #1B5E20; 
+    
+    /* Tùy chọn: Thêm dải màu xanh lá cây ở viền trái */
+    border-left: 5px solid #4CAF50; 
+}
+
+/* Style cho nút đang được chọn (Active State) - Rất quan trọng */
+/* Nếu bạn dùng hàm updateMenuSelection(), hãy giữ style này */
+QPushButton[active=&quot;true&quot;] {
+    background-color: #E3F2DF; 
+    color: #1B5E20; 
+    font-weight: bold;
+    border-left: 5px solid #1B5E20; 
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout">
+     <property name="spacing">
+      <number>-1</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>32</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="bookButton">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="text">
+        <string>📚 Book</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="customerButton">
+       <property name="text">
+        <string>👤 Customer</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="employeeButton">
+       <property name="text">
+        <string>💼 Employee</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="buyButton">
+       <property name="text">
+        <string>🛒 Buy/Borrow</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="statisticButton">
+       <property name="text">
+        <string>📊 Statistcic Table</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="transactionButton">
+       <property name="text">
+        <string>📜 Transaction</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="verticalSpacer">
+       <property name="orientation">
+        <enum>Qt::Orientation::Vertical</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>20</width>
+         <height>40</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton">
+       <property name="text">
+        <string>Exit</string>
+       </property>
+       <property name="icon">
+        <iconset theme="QIcon::ThemeIcon::SystemShutdown"/>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QStackedWidget" name="stackedWidget">
+    <property name="geometry">
+     <rect>
+      <x>191</x>
+      <y>71</y>
+      <width>1081</width>
+      <height>641</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="Expanding" vsizetype="Preferred">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <property name="currentIndex">
+     <number>6</number>
+    </property>
+    <widget class="QWidget" name="page"/>
+    <widget class="QWidget" name="page_3"/>
+    <widget class="QWidget" name="page_4"/>
+    <widget class="QWidget" name="page_5"/>
+    <widget class="QWidget" name="page_2"/>
+    <widget class="QWidget" name="page_6"/>
+    <widget class="QWidget" name="page_7"/>
+   </widget>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>-11</x>
+      <y>-10</y>
+      <width>1291</width>
+      <height>81</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame{border:none;
+border-bottom: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+background-color:white;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <widget class="QWidget" name="widget" native="true">
+     <property name="geometry">
+      <rect>
+       <x>1030</x>
+       <y>16</y>
+       <width>251</width>
+       <height>61</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">
+/* Áp dụng cho Widget Container của bạn (Ví dụ: headerWidget) */
+QWidget {
+    /* 1. Đặt màu nền Xám Đậm (Dark Gray) */
+    background-color: #0B84FF; 
+    
+    /* 2. ĐẶT VIỀN ĐEN HOẶC XÁM ĐẬM */
+ 
+    
+    /* Tùy chọn: Bo góc */
+    border-radius: 5px; 
+}</string>
+     </property>
+     <widget class="QWidget" name="verticalLayoutWidget">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>191</width>
+        <height>43</height>
+       </rect>
+      </property>
+      <layout class="QVBoxLayout" name="verticalLayout_2">
+       <item>
+        <widget class="QLabel" name="label">
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="label_2">
+         <property name="styleSheet">
+          <string notr="true">font: 11pt;</string>
+         </property>
+         <property name="text">
+          <string>TextLabel</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QPushButton" name="pushButton_7">
+      <property name="geometry">
+       <rect>
+        <x>205</x>
+        <y>10</y>
+        <width>41</width>
+        <height>39</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton {
+    /* Đặt màu nền thành trong suốt */
+    background-color: transparent; 
+    
+    /* Đảm bảo nút vẫn có màu chữ nhìn thấy được */
+    color: #f0f0f0; 
+    
+    /* Xóa viền mặc định nếu có */
+    border: none;
+}</string>
+      </property>
+      <property name="text">
+       <string/>
+      </property>
+      <property name="icon">
+       <iconset theme="QIcon::ThemeIcon::UserAvailable"/>
+      </property>
+      <property name="iconSize">
+       <size>
+        <width>45</width>
+        <height>45</height>
+       </size>
+      </property>
+     </widget>
+    </widget>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget">
+    <property name="geometry">
+     <rect>
+      <x>1130</x>
+      <y>70</y>
+      <width>141</width>
+      <height>121</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTableWidget QScrollBar:vertical {
+    width: 0px; 
+    margin: 0px;
+    padding: 0px;
+}
+/* Loại bỏ padding và viền của ô (cell) để nút có thể lấp đầy 100% */
+QTableWidget::item {
+    padding: 0px; 
+    border: none; 
+}
+
+/* Tùy chỉnh cho 4 Nút bấm */
+QPushButton {
+    /* 1. Đảm bảo nút vuông vắn */
+    border-radius: 0px; 
+    
+    /* 2. Loại bỏ margin và đảm bảo chiều cao */
+    margin: 0px; 
+    
+    /* 3. Đặt padding nội dung để chữ không bị sát mép */
+    padding: 10px 5px; 
+    
+    /* Các style Dark Mode khác */
+    background-color: #383838; 
+    color: #f0f0f0;
+    text-align: left; /* Giữ căn lề trái */
+    border: 1px solid #4a4a4a; /* Tạo đường phân cách nhẹ */
+}
+
+/* Áp dụng lại style cho nút Quit/Logout để nó có màu đỏ fill */
+QPushButton#btnLogout { 
+    background-color: #dc3545; 
+    color: white; 
+    border: 1px solid #dc3545;
+}
+
+/* Hiệu ứng hover cho các nút (trừ nút Quit nếu không muốn) */
+QPushButton:hover {
+    background-color: #555555; 
+}</string>
+    </property>
+    <property name="verticalScrollBarPolicy">
+     <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
+    </property>
+    <attribute name="horizontalHeaderVisible">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="verticalHeaderVisible">
+     <bool>false</bool>
+    </attribute>
+   </widget>
+   <zorder>stackedWidget</zorder>
+   <zorder>frame</zorder>
+   <zorder>sidebarFrame</zorder>
+   <zorder>tableWidget</zorder>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

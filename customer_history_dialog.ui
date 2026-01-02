@@ -1,0 +1,605 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>customer_history_dialog</class>
+ <widget class="QDialog" name="customer_history_dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1000</width>
+    <height>459</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <widget class="QTableWidget" name="buy_history_tableWidget">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>20</y>
+     <width>1000</width>
+     <height>439</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ================================================= */
+/* 1. STYLESHEET CHUNG CHO QDATEEDIT (NỀN ĐEN/CHỮ TRẮNG) */
+/* ================================================= */
+
+QDateEdit {
+    /* Nền và chữ mặc định (giống hình ảnh bạn gửi) */
+    background-color: black;
+    color: white; 
+    border: 1px solid #00BFFF; /* Viền xanh ngọc nhạt */
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+/* Loại bỏ màu highlight (màu xanh dương) khi văn bản được chọn */
+QDateEdit::section:selected {
+    background-color: black; /* Trả về màu nền mặc định */
+    color: white;
+}
+
+/* Loại bỏ hiệu ứng focus/outline mặc định (màu xanh sáng) */
+QDateEdit:focus {
+    border: 1px solid #00BFFF; /* Giữ viền ngoài đã tùy chỉnh */
+    outline: none; /* Rất quan trọng để loại bỏ outline mặc định */
+}
+
+/* Tùy chỉnh nút thả xuống (DropDown Button) */
+QDateEdit::down-arrow {
+    image: url(:/icons/arrow_down_white.png); /* Thay thế icon nếu cần */
+}
+
+QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 25px;
+    border: none;
+    background-color: #00BFFF; /* Màu nền nút là xanh sáng */
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* ================================================= */
+/* 2. STYLESHEET CHO QTABLEWIDGET (NỀN TRẮNG/CHỮ TỐI) */
+/* ================================================= */
+
+QTableWidget {
+    /* Nền &amp; Viền chung */
+    background-color: white; 
+    color: #333333; /* Màu chữ chung (xám đậm) */
+    border: 1px solid #E0E0E0; /* Viền mỏng, màu xám nhạt */
+    gridline-color: #F0F0F0;  /* Màu đường kẻ lưới rất nhạt */
+    font-size: 12pt;
+    border-radius: 6px; 
+}
+
+/* Dữ liệu các Ô (Cells) */
+QTableWidget::item {
+}
+
+/* Hiệu ứng Hover (Di chuột qua) */
+QTableWidget::item:hover {
+    background-color: #F7F7F7; /* Màu nền hơi xám nhẹ khi di chuột qua */
+    color: #111111;
+}
+
+/* Vùng được chọn (Selection) */
+QTableWidget::item:selected {
+    background-color: #BEE0D2; /* Xanh mint nhạt */
+    color: black; /* Chữ đen khi được chọn */
+}
+
+/* Tiêu đề Cột và Hàng (QHeaderView::section) */
+QHeaderView::section {
+    background-color: #F8F8F8; /* Nền tiêu đề hơi xám hơn nền bảng */
+    color: #4A4A4A; /* Màu chữ xám đậm */
+    padding: 6px 4px;
+    border: none;
+    border-bottom: 2px solid #DDDDDD; /* Đường kẻ dưới dày hơn */
+    font-weight: bold;
+}
+
+/* ================================================= */
+/* 3. SỬA LỖI THANH CUỘN (SCROLL BAR) */
+/* ================================================= */
+
+QScrollBar:vertical, QScrollBar:horizontal {
+    border: none;
+    background: transparent; /* Đảm bảo nền thanh cuộn không bị đen */
+    width: 10px; /* Chiều rộng thanh dọc */
+    height: 10px; /* Chiều cao thanh ngang */
+    margin: 0px; 
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #CCCCCC; /* Màu tay nắm (handle) */
+    min-height: 20px;
+    min-width: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    border: none;
+    background: none;
+}
+/* ================================================= */
+/* 1. Tùy chỉnh Tiêu đề Hàng và Cột */
+/* ================================================= */
+
+QHeaderView::section {
+    /* Đặt nền là màu sáng (Xám nhạt) */
+    background-color: #F8F8F8; 
+    
+    /* Màu chữ là màu tối */
+    color: #4A4A4A; 
+    
+    padding: 6px 4px;
+    border: none;
+    /* Giữ lại đường kẻ dưới để phân biệt tiêu đề với dữ liệu */
+    border-bottom: 2px solid #DDDDDD; 
+}
+
+/* ================================================= */
+/* 2. KHẮC PHỤC LỖI KHU VỰC THANH CUỘN DỌC */
+/* (Đây là lỗi thứ hai thường đi kèm với lỗi này) */
+/* ================================================= */
+
+QScrollBar:vertical {
+    border: none;
+    /* Rất quan trọng: Đặt nền khu vực thanh cuộn là trong suốt */
+    background: transparent; 
+    width: 10px; 
+    margin: 0px; 
+}
+
+QScrollBar::handle:vertical {
+    background: #CCCCCC; 
+    min-height: 20px;
+    border-radius: 5px;
+}</string>
+   </property>
+   <property name="rowCount">
+    <number>0</number>
+   </property>
+   <property name="columnCount">
+    <number>9</number>
+   </property>
+   <column>
+    <property name="text">
+     <string>STT</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Trade ID</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Book Title</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Status</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Price</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Quantity</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Total</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Day</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Time</string>
+    </property>
+   </column>
+  </widget>
+  <widget class="QTableWidget" name="borrow_history_tableWidget_2">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>20</y>
+     <width>1000</width>
+     <height>439</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ================================================= */
+/* 1. STYLESHEET CHUNG CHO QDATEEDIT (NỀN ĐEN/CHỮ TRẮNG) */
+/* ================================================= */
+
+QDateEdit {
+    /* Nền và chữ mặc định (giống hình ảnh bạn gửi) */
+    background-color: black;
+    color: white; 
+    border: 1px solid #00BFFF; /* Viền xanh ngọc nhạt */
+    border-radius: 4px;
+    padding: 5px;
+    font-size: 11pt;
+}
+
+/* Loại bỏ màu highlight (màu xanh dương) khi văn bản được chọn */
+QDateEdit::section:selected {
+    background-color: black; /* Trả về màu nền mặc định */
+    color: white;
+}
+
+/* Loại bỏ hiệu ứng focus/outline mặc định (màu xanh sáng) */
+QDateEdit:focus {
+    border: 1px solid #00BFFF; /* Giữ viền ngoài đã tùy chỉnh */
+    outline: none; /* Rất quan trọng để loại bỏ outline mặc định */
+}
+
+/* Tùy chỉnh nút thả xuống (DropDown Button) */
+QDateEdit::down-arrow {
+    image: url(:/icons/arrow_down_white.png); /* Thay thế icon nếu cần */
+}
+
+QDateEdit::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: center right;
+    width: 25px;
+    border: none;
+    background-color: #00BFFF; /* Màu nền nút là xanh sáng */
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+}
+
+
+/* ================================================= */
+/* 2. STYLESHEET CHO QTABLEWIDGET (NỀN TRẮNG/CHỮ TỐI) */
+/* ================================================= */
+
+QTableWidget {
+    /* Nền &amp; Viền chung */
+    background-color: white; 
+    color: #333333; /* Màu chữ chung (xám đậm) */
+    border: 1px solid #E0E0E0; /* Viền mỏng, màu xám nhạt */
+    gridline-color: #F0F0F0;  /* Màu đường kẻ lưới rất nhạt */
+    font-size: 12pt;
+    border-radius: 6px; 
+}
+
+/* Dữ liệu các Ô (Cells) */
+QTableWidget::item {
+}
+
+/* Hiệu ứng Hover (Di chuột qua) */
+QTableWidget::item:hover {
+    background-color: #F7F7F7; /* Màu nền hơi xám nhẹ khi di chuột qua */
+    color: #111111;
+}
+
+/* Vùng được chọn (Selection) */
+QTableWidget::item:selected {
+    background-color: #BEE0D2; /* Xanh mint nhạt */
+    color: black; /* Chữ đen khi được chọn */
+}
+
+/* Tiêu đề Cột và Hàng (QHeaderView::section) */
+QHeaderView::section {
+    background-color: #F8F8F8; /* Nền tiêu đề hơi xám hơn nền bảng */
+    color: #4A4A4A; /* Màu chữ xám đậm */
+    padding: 6px 4px;
+    border: none;
+    border-bottom: 2px solid #DDDDDD; /* Đường kẻ dưới dày hơn */
+    font-weight: bold;
+}
+
+/* ================================================= */
+/* 3. SỬA LỖI THANH CUỘN (SCROLL BAR) */
+/* ================================================= */
+
+QScrollBar:vertical, QScrollBar:horizontal {
+    border: none;
+    background: transparent; /* Đảm bảo nền thanh cuộn không bị đen */
+    width: 10px; /* Chiều rộng thanh dọc */
+    height: 10px; /* Chiều cao thanh ngang */
+    margin: 0px; 
+}
+
+QScrollBar::handle:vertical, QScrollBar::handle:horizontal {
+    background: #CCCCCC; /* Màu tay nắm (handle) */
+    min-height: 20px;
+    min-width: 20px;
+    border-radius: 5px;
+}
+
+QScrollBar::add-line, QScrollBar::sub-line {
+    border: none;
+    background: none;
+}
+/* ================================================= */
+/* 1. Tùy chỉnh Tiêu đề Hàng và Cột */
+/* ================================================= */
+
+QHeaderView::section {
+    /* Đặt nền là màu sáng (Xám nhạt) */
+    background-color: #F8F8F8; 
+    
+    /* Màu chữ là màu tối */
+    color: #4A4A4A; 
+    
+    padding: 6px 4px;
+    border: none;
+    /* Giữ lại đường kẻ dưới để phân biệt tiêu đề với dữ liệu */
+    border-bottom: 2px solid #DDDDDD; 
+}
+
+/* ================================================= */
+/* 2. KHẮC PHỤC LỖI KHU VỰC THANH CUỘN DỌC */
+/* (Đây là lỗi thứ hai thường đi kèm với lỗi này) */
+/* ================================================= */
+
+QScrollBar:vertical {
+    border: none;
+    /* Rất quan trọng: Đặt nền khu vực thanh cuộn là trong suốt */
+    background: transparent; 
+    width: 10px; 
+    margin: 0px; 
+}
+
+QScrollBar::handle:vertical {
+    background: #CCCCCC; 
+    min-height: 20px;
+    border-radius: 5px;
+}</string>
+   </property>
+   <column>
+    <property name="text">
+     <string>STT</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Trade ID</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Book Title</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Price</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Quanlity</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Total</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Date</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Time</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Date expired</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Time expired</string>
+    </property>
+   </column>
+   <column>
+    <property name="text">
+     <string>Action</string>
+    </property>
+   </column>
+  </widget>
+  <widget class="QFrame" name="frame_2">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1000</width>
+     <height>26</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border:none;
+background-color:white</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QFrame" name="frame">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>351</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* Áp dụng cho QFrame có objectName là 'sidebarFrame' */
+QFrame {
+    /* Màu nền trắng tuyền */
+    background-color: white; 
+    /* HOẶC dùng mã Hex: */
+    /* background-color: #FFFFFF; */
+    
+    /* Tùy chọn: Thêm viền mỏng (xám nhạt) để phân biệt với nền cửa sổ nếu cần */
+  
+}
+
+/* Hoặc áp dụng cho tất cả QFrame */
+QFrame {
+    background-color: white;
+}
+
+
+/* Style mặc định (Default State) */
+QFrame QPushButton {
+    /* 1. NỀN TRONG SUỐT (Không màu) */
+text-align: center;
+    background: #A9A9A9; 
+    
+    /* 2. Màu chữ mặc định (Xám đậm) */
+    color: #4A4A4A; 
+    
+    /* 3. Loại bỏ viền thừa */
+   border: none;
+    
+    /* 4. Đảm bảo text và icon được căn trái (như thiết kế mẫu) */
+
+     /* Giữ padding để nút có kích thước hợp lý */
+}
+
+/* Style khi Di chuột qua (Hover State) */
+QFrame QPushButton:hover {
+    /* Màu nền: Xám đậm hơn */
+    background-color: #777777; 
+    
+    /* Chuyển màu chữ sang trắng để tăng độ tương phản trên nền đậm */
+    color: white; 
+    
+    /* Viền khi hover: Màu tối hẳn để nổi bật */
+    border: 1px solid #555555;
+}
+
+/* Style cho nút đang được chọn (Active State) - Rất quan trọng */
+/* Nếu bạn dùng hàm updateMenuSelection(), hãy giữ style này */
+QPushButton[active=&quot;true&quot;] {
+    background-color: #E3F2DF; 
+    color: #1B5E20; 
+    font-weight: bold;
+    border-left: 5px solid #1B5E20; 
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_2">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QPushButton" name="pushButton_7">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="text">
+        <string>History</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="pushButton_8">
+       <property name="sizePolicy">
+        <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+         <horstretch>0</horstretch>
+         <verstretch>0</verstretch>
+        </sizepolicy>
+       </property>
+       <property name="styleSheet">
+        <string notr="true">/* Cú pháp đúng: width style color */
+border-left: 1px solid #ffffff;</string>
+       </property>
+       <property name="text">
+        <string>Borrow</string>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QPushButton" name="pushButton_3">
+    <property name="geometry">
+     <rect>
+      <x>974</x>
+      <y>0</y>
+      <width>26</width>
+      <height>26</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+    /* Đặt kích thước chữ */
+    font-size: 20px; 
+    
+    /* ⚠️ SỬA ĐỔI QUAN TRỌNG: Tăng Padding */
+    /* Padding 10px trên dưới và 20px trái phải để nút có đủ chiều cao */
+
+    
+    /* Đảm bảo căn giữa */
+    text-align: center;
+    
+    /* Màu nền Đỏ bạn yêu cầu */
+	background-color: #EF4444; 
+    
+    /* Màu chữ trắng */
+    color: #FFFFFF;
+    
+    /* Đặt bo tròn góc cho nút */
+	border-radius: 1px;</string>
+    </property>
+    <property name="text">
+     <string>x</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

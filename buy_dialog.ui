@@ -1,0 +1,919 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>buy_dialog</class>
+ <widget class="QDialog" name="buy_dialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1100</width>
+    <height>617</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    /* Màu nền chính cho hộp thoại: Xám đậm */
+    background-color: #F8F8F8; 
+    /* Viền mờ (tùy chọn) */
+    border: 1px #757575;
+    /* Thiết lập màu chữ mặc định cho các label và text */
+   
+}
+QMessageBox {
+    /* Nền khung ngoài */
+    background-color: #252525;
+    color: #f0f0f0; /* Chữ mặc định cho hộp thoại */
+    border-radius: 8px;
+    border: 1px solid #4A4A4A; /* Viền mỏng */
+    padding-bottom: 10px; /* Khoảng đệm dưới nút */
+}
+
+/* Áp dụng nền tối cho tất cả các widget con bên trong để loại bỏ nền trắng mặc định */
+QMessageBox QWidget {
+    background-color: #252525;
+}
+
+/* Style cho Văn bản và Icon (QLabel) */
+QMessageBox QLabel {
+    /* Quan trọng: Đặt nền trong suốt để chữ nổi bật trên nền tối */
+    background: transparent;
+    color: #f0f0f0; /* Chữ trắng sáng */
+    padding: 15px; /* Khoảng đệm xung quanh chữ */
+    min-width: 150px;
+    font-size: 15pt;
+}
+
+/* Style cho khu vực chứa các nút bấm */
+QMessageBox QDialogButtonBox {
+    background-color: #252525;
+}
+/* Style chung cho tất cả các nút */
+QMessageBox QPushButton {
+    background-color: #4a4a4a; /* Nền xám cho các nút phụ (Cancel, No) */
+    color: white; /* Chữ nút là trắng */
+    border: none;
+    border-radius: 5px;
+    padding: 8px 18px;
+    min-width: 80px;
+    margin-left: 8px;
+    font-weight: 600;
+}
+
+QMessageBox QPushButton:hover {
+    background-color: #606060;
+}
+
+/* Style cho Nút Mặc định/Chính (Thường là OK/Yes) */
+QMessageBox QPushButton:default {
+    background-color: #007bff; /* Xanh dương đậm */
+}
+
+QMessageBox QPushButton:default:hover {
+    background-color: #0056b3;
+}
+</string>
+  </property>
+  <widget class="QScrollArea" name="scrollArea">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>160</y>
+     <width>631</width>
+     <height>361</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QScrollArea {
+    /* Màu nền chính cho hộp thoại: Xám đậm */
+       border: 1px #757575;
+    /* Viền mờ (tùy chọn) */
+ 
+    /* Thiết lập màu chữ mặc định cho các label và text */
+   
+
+}</string>
+   </property>
+   <property name="widgetResizable">
+    <bool>true</bool>
+   </property>
+   <widget class="QWidget" name="scrollAreaWidgetContents">
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>0</y>
+      <width>631</width>
+      <height>361</height>
+     </rect>
+    </property>
+    <property name="sizePolicy">
+     <sizepolicy hsizetype="MinimumExpanding" vsizetype="MinimumExpanding">
+      <horstretch>0</horstretch>
+      <verstretch>0</verstretch>
+     </sizepolicy>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">    background-color: white; 
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+</string>
+    </property>
+    <layout class="QVBoxLayout" name="verticalLayout_area_scroll_buy_dialog"/>
+   </widget>
+  </widget>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>590</x>
+     <y>10</y>
+     <width>100</width>
+     <height>32</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* Loại bỏ màu nền */
+    background-color: transparent;
+    
+    /* Loại bỏ viền */
+    border: none;
+    
+    /* Làm chữ trong suốt (hoặc loại bỏ chữ nếu có thể) */
+    color: transparent; 
+    
+    /* Đặt padding/margin về 0 nếu cần */
+    padding: 0px;
+    margin: 0px;</string>
+   </property>
+   <property name="text">
+    <string>search</string>
+   </property>
+   <property name="autoDefault">
+    <bool>false</bool>
+   </property>
+   <property name="default">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>730</x>
+     <y>12</y>
+     <width>61</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Customer:</string>
+   </property>
+  </widget>
+  <widget class="QFrame" name="frame_2">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>80</y>
+     <width>631</width>
+     <height>81</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame{
+background-color: #66B266;
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+border-top-left-radius: 12px; 
+border-top-right-radius: 12px;
+}</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QLineEdit" name="lineEdit_search">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>20</y>
+      <width>441</width>
+      <height>44</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLineEdit#lineEdit_search {
+    background-color: white;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 15px;
+    padding-left: 15px;
+    font-size: 15px;
+    /* RẤT QUAN TRỌNG: ĐẶT MÀU CHỮ MẶC ĐỊNH LÀ MÀU ĐEN/TỐI */
+    color: #191919; /* Màu chữ khi người dùng nhập: Đen đậm */
+    min-height: 20px;
+}
+
+QLineEdit#lineEdit_search:focus {
+    background-color: #E3F2DF; 
+    border: none;
+    color: #1B5E20; /* Màu chữ khi focus: Xanh lá đậm */
+}
+
+/* Đảm bảo Placeholder Text là màu bạn muốn */
+QLineEdit#lineEdit_search::placeholder {
+    color: #AAB7B8; /* Đặt màu Xám nhạt (nhìn chuyên nghiệp hơn màu đen thuần) */
+    opacity: 1;
+}</string>
+    </property>
+    <property name="text">
+     <string/>
+    </property>
+    <property name="placeholderText">
+     <string>Tìm Kiếm</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_6">
+    <property name="geometry">
+     <rect>
+      <x>479</x>
+      <y>21</y>
+      <width>131</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: #ffffff; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: #66B266; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+    border: none; 
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 12px; 
+    padding: 8px 18px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+    /* Màu nền: Xám đậm hơn */
+    background-color: #E3F2DF; 
+    border: none;
+    /* Tùy chọn: Đặt màu chữ đậm hơn hoặc màu xanh lá cây */
+    color: #1B5E20; 
+}</string>
+    </property>
+    <property name="text">
+     <string>sort</string>
+    </property>
+   </widget>
+   <widget class="QComboBox" name="comboBox_search">
+    <property name="geometry">
+     <rect>
+      <x>370</x>
+      <y>23</y>
+      <width>81</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">
+
+QComboBox {
+    background: transparent;
+  color: #AAB7B8; 
+    border: none;
+    padding: 0;
+    margin: 0;
+    min-width: 20px;          /* chiều rộng icon */
+	padding-right: 5px;
+	padding-left: 35px;
+}
+
+QComboBox QAbstractItemView {
+    /* MÀU NỀN VÀ VIỀN DANH SÁCH */
+    
+    /* Màu nền của toàn bộ danh sách (Nên dùng màu xám đậm) */
+    background-color: #40444b; 
+    
+    /* Viền cho cửa sổ danh sách */
+    border: 2px solid #5865F2; 
+    
+    /* Bo góc cho danh sách (Phải đặt ở đây vì nó là cửa sổ riêng) */
+    border-radius: 5px; 
+    
+    /* Kích thước mục và chữ */
+    font-size: 15px;
+    
+    /* Khoảng đệm (padding) trong mỗi mục */
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+QComboBox QAbstractItemView::item:selected {
+    /* 1. MÀU NỀN KHI MỤC ĐƯỢC CHỌN HOẶC DI CHUỘT QUA */
+    
+    /* Màu tím đậm khi di chuột qua/chọn (highlight) */
+    background-color: #5865F2; 
+    
+    /* Màu chữ vẫn là màu trắng */
+    color: #AAB7B8; 
+    
+    /* Loại bỏ viền thừa của highlight mặc định */
+    border: none;
+}
+
+
+
+
+
+
+</string>
+    </property>
+    <item>
+     <property name="text">
+      <string>Title</string>
+     </property>
+    </item>
+    <item>
+     <property name="text">
+      <string>ID</string>
+     </property>
+    </item>
+   </widget>
+  </widget>
+  <widget class="QStackedWidget" name="stackedWidget">
+   <property name="geometry">
+    <rect>
+     <x>712</x>
+     <y>120</y>
+     <width>368</width>
+     <height>341</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">border:none;
+
+background-color:white;</string>
+   </property>
+   <property name="currentIndex">
+    <number>1</number>
+   </property>
+   <widget class="QWidget" name="page">
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QScrollArea" name="scrollArea_2">
+       <property name="styleSheet">
+        <string notr="true">QScrollArea{
+    background-color: white; 
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+}</string>
+       </property>
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents_2">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>98</width>
+          <height>28</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true"/>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_buy">
+         <property name="leftMargin">
+          <number>12</number>
+         </property>
+        </layout>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+   <widget class="QWidget" name="page_2">
+    <property name="styleSheet">
+     <string notr="true"/>
+    </property>
+    <layout class="QHBoxLayout" name="horizontalLayout_3">
+     <property name="spacing">
+      <number>0</number>
+     </property>
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <item>
+      <widget class="QScrollArea" name="scrollArea_3">
+       <property name="styleSheet">
+        <string notr="true"/>
+       </property>
+       <property name="widgetResizable">
+        <bool>true</bool>
+       </property>
+       <widget class="QWidget" name="scrollAreaWidgetContents_3">
+        <property name="geometry">
+         <rect>
+          <x>0</x>
+          <y>0</y>
+          <width>368</width>
+          <height>341</height>
+         </rect>
+        </property>
+        <property name="styleSheet">
+         <string notr="true">border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+border-bottom:none;</string>
+        </property>
+        <layout class="QVBoxLayout" name="verticalLayout_borrow"/>
+       </widget>
+      </widget>
+     </item>
+    </layout>
+   </widget>
+  </widget>
+  <widget class="QFrame" name="frame_Cart">
+   <property name="geometry">
+    <rect>
+     <x>711</x>
+     <y>80</y>
+     <width>369</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* Áp dụng cho QFrame có objectName là 'sidebarFrame' */
+QFrame {
+    /* Màu nền trắng tuyền */
+    background-color: white; 
+    /* HOẶC dùng mã Hex: */
+    /* background-color: #FFFFFF; */
+    
+    /* Tùy chọn: Thêm viền mỏng (xám nhạt) để phân biệt với nền cửa sổ nếu cần */
+  
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+}
+
+/* Hoặc áp dụng cho tất cả QFrame */
+QFrame {
+    background-color: white;
+}
+
+
+/* Style mặc định (Default State) */
+QFrame QPushButton {
+    /* 1. NỀN TRONG SUỐT (Không màu) */
+text-align: center;
+    background: white; 
+    
+    /* 2. Màu chữ mặc định (Xám đậm) */
+    color: #4A4A4A; 
+    
+    /* 3. Loại bỏ viền thừa */
+   border: none;
+
+    
+    /* 4. Đảm bảo text và icon được căn trái (như thiết kế mẫu) */
+
+     /* Giữ padding để nút có kích thước hợp lý */
+}
+
+/* Style khi Di chuột qua (Hover State) */
+QFrame QPushButton:hover {
+    /* MÀU NỀN XANH LÁ CÂY NHẠT (Tương tự màu trong thiết kế mẫu) */
+    background-color: #E0E0E0; 
+    
+    /* Tùy chọn: Đặt màu chữ đậm hơn hoặc màu xanh lá cây */
+    color: #000000; 
+    
+
+}
+
+/* Style cho nút đang được chọn (Active State) - Rất quan trọng */
+/* Nếu bạn dùng hàm updateMenuSelection(), hãy giữ style này */
+QPushButton[active=&quot;true&quot;] {
+    background-color: #E0E0E0; 
+    color: #000000; 
+    font-weight: bold;
+ 
+}</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <layout class="QHBoxLayout" name="horizontalLayout_2">
+    <property name="spacing">
+     <number>0</number>
+    </property>
+    <property name="leftMargin">
+     <number>0</number>
+    </property>
+    <property name="topMargin">
+     <number>0</number>
+    </property>
+    <property name="rightMargin">
+     <number>0</number>
+    </property>
+    <property name="bottomMargin">
+     <number>0</number>
+    </property>
+    <item>
+     <widget class="QPushButton" name="pushButton_Buy">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">	border-right: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+</string>
+      </property>
+      <property name="text">
+       <string>Buy(0)</string>
+      </property>
+     </widget>
+    </item>
+    <item>
+     <widget class="QPushButton" name="pushButton_Borrow">
+      <property name="sizePolicy">
+       <sizepolicy hsizetype="Expanding" vsizetype="Expanding">
+        <horstretch>0</horstretch>
+        <verstretch>0</verstretch>
+       </sizepolicy>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">/* Cú pháp đúng: width style color */
+border-left: 1px solid #ffffff;</string>
+      </property>
+      <property name="text">
+       <string>Borrow(0)</string>
+      </property>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QFrame" name="frame_4">
+   <property name="geometry">
+    <rect>
+     <x>710</x>
+     <y>10</y>
+     <width>371</width>
+     <height>71</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame{
+
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+border-top-left-radius: 12px; 
+border-top-right-radius: 12px;
+background: qlineargradient(
+        x1: 0, y1: 0, x2: 1, y2: 0, /* Hướng: Từ trái (x1:0) sang phải (x2:1) */
+        stop: 0 #6A5ACD,            /* Màu 1: Màu tím nhạt (Tại 0%) */
+        stop: 1 #8A2BE2             /* Màu 2: Màu tím đậm (Tại 100%) */
+    );
+}
+</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QLineEdit" name="lineEdit_search_id_cus">
+    <property name="geometry">
+     <rect>
+      <x>17</x>
+      <y>40</y>
+      <width>321</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QDialog QLineEdit {
+    background-color: #ffffff; 
+    color: #191919;
+ 
+    border-radius: 4px; 
+
+    selection-background-color: #007bff; /* Xanh tươi tắn */
+	font-size:12;
+
+}</string>
+    </property>
+    <property name="placeholderText">
+     <string>ID...</string>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_5">
+    <property name="geometry">
+     <rect>
+      <x>280</x>
+      <y>43</y>
+      <width>51</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QPushButton {
+    /* --- 1. TRẠNG THÁI MẶC ĐỊNH --- */
+    background-color: #36454F; /* Màu Xám Đậm (Charcoal Gray) */
+    color: white;              /* Màu chữ trắng */
+    border: none;
+    border-radius: 4px;       /* Bo góc (Có vẻ lớn hơn 8px) */
+        /* Khoảng đệm (padding) */
+    font-size: 11pt;
+       /* Chữ hơi đậm */
+ 
+}
+
+QPushButton:hover {
+    /* --- 2. KHI DI CHUỘT QUA (Hover) --- */
+    background-color: #4F5E6B; /* Sáng hơn một chút */
+          /* Thay đổi con trỏ chuột thành con trỏ tay */
+}
+
+</string>
+    </property>
+    <property name="text">
+     <string>Check</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_2">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>15</y>
+      <width>81</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:transparent;
+border:none;
+color: white;             /* Màu chữ trắng */
+    font-size: 15pt;          /* Kích thước chữ lớn */
+    font-weight: bold;</string>
+    </property>
+    <property name="text">
+     <string>CART</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>712</x>
+     <y>460</y>
+     <width>369</width>
+     <height>131</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QFrame{
+background-color: white; 
+border:none;
+border: 1px solid #E0E0E0; /* 1px, liền nét, màu xám rất nhạt */
+border-top:none;
+}
+</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QPushButton" name="pushButton_3">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>60</y>
+      <width>331</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">   QPushButton{
+ background-color: #3B82F6;/*xanh bien*/
+    border: none;
+    border-radius: 6px;       /* Bo góc (Có vẻ lớn hơn 8px) */
+	font-size:13pt;
+	    font-weight: bold;
+
+  
+    color: #ffffff;
+    min-height: 20px;}
+QPushButton:hover {
+	border: 1px solid #FFFFFF; /* Viền trắng dày 2px */
+    /* Màu đậm hơn một chút khi di chuột qua */
+    background-color: #2563EB; 
+}
+
+/* ⬇️ HIỆU ỨNG CLICK CHUỘT (PRESSED) ⬇️ */
+QPushButton:pressed {
+    /* Màu đậm hơn nữa khi nhấn xuống */
+    background-color: #1D4ED8; 
+}</string>
+    </property>
+    <property name="text">
+     <string>Checkout</string>
+    </property>
+   </widget>
+   <widget class="QSpinBox" name="spinBox_cost">
+    <property name="geometry">
+     <rect>
+      <x>70</x>
+      <y>25</y>
+      <width>361</width>
+      <height>23</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* --- 1. ẨN HOÀN TOÀN CÁC NÚT TĂNG/GIẢM --- */
+QSpinBox::up-button, 
+QSpinBox::down-button {
+    /* Đặt chiều rộng và chiều cao về 0 để ẩn vùng nút */
+    width: 0px; 
+    height: 0px; 
+    border: none;
+    subcontrol-position: none; /* Đặt vị trí ra khỏi vùng hiển thị */
+}
+
+/* Đảm bảo các mũi tên thực tế cũng không hiển thị */
+QSpinBox::up-arrow, 
+QSpinBox::down-arrow {
+    image: none; /* Không hiển thị hình ảnh mũi tên nào */
+    width: 0px; 
+    height: 0px; 
+}
+
+
+/* --- 2. THIẾT LẬP CHUNG CHO QSpinBox --- */
+QSpinBox {
+    background: transparent;  /* Nền trong suốt */
+    border: none;             /* Bỏ viền */
+    color: black;             /* Màu chữ mặc định */
+	font-size: 18pt;
+    /* KHÔNG CẦN padding-right vì các nút đã bị ẩn */
+    padding-right: 0px; 
+    padding-left: 0px;
+	font-weight: bold;
+}
+
+/* --- 3. CĂN CHỈNH SỐ HIỂN THỊ (QUAN TRỌNG) --- */
+QSpinBox::text-field {
+    /* Đây là nơi cần đặt căn chỉnh phải để số nằm sát bên phải của box */
+    text-align: right;        
+    padding-right: 0px;       /* Đặt padding bằng 0 vì không có nút nào */
+    padding-left: 0px;
+    color: black;             
+    background: transparent;  
+}</string>
+    </property>
+    <property name="maximum">
+     <number>1000000000</number>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_3">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>30</y>
+      <width>51</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #333333; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 16pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: normal;</string>
+    </property>
+    <property name="text">
+     <string>Total:</string>
+    </property>
+   </widget>
+   <widget class="QFrame" name="frame_5">
+    <property name="geometry">
+     <rect>
+      <x>22</x>
+      <y>15</y>
+      <width>331</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame {
+    /* Màu đen sâu của nền */
+    background-color: transparent; 
+    
+    /* Thiết lập màu sắc và độ dày của đường kẻ */
+    border: none;
+    border-top: 1px solid #E0E0E0; /* Đường kẻ mỏng, màu xám nhạt */
+    
+    /* Đảm bảo nó không chiếm quá nhiều không gian theo chiều dọc */
+    min-height: 1px;
+    max-height: 1px;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+   </widget>
+   <widget class="QPushButton" name="pushButton_4">
+    <property name="geometry">
+     <rect>
+      <x>135</x>
+      <y>92</y>
+      <width>101</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: transparent; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: #E74C3C; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 8px; 
+    padding: 8px 18px;
+    font-size: 13pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+
+}</string>
+    </property>
+    <property name="text">
+     <string>Clear all</string>
+    </property>
+   </widget>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

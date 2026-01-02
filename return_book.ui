@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>return_book</class>
+ <widget class="QDialog" name="return_book">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>461</width>
+    <height>396</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+QDialog {
+    background-color: #191919; /* Nền đen sâu */
+
+}QDialog QLabel {
+    color: #F0F0F0;
+
+    font-size: 17pt;
+}
+QDialog QLineEdit {
+    background-color: #ffffff; 
+    color: #191919;
+    border: 1px solid #444;
+    border-radius: 4px; 
+    padding: 8px 10px;
+    selection-background-color: #007bff; /* Xanh tươi tắn */
+	font-size:17;
+
+}
+QDialog QDateEdit {
+    background-color: #FFFFFF; 
+    color: #191919;
+    border: 1px solid #FFFFFF;
+    border-radius: 4px; 
+	 padding: 8px 10px;
+    selection-background-color: #007bff;
+	font-size:17;
+}
+
+QDialog QDateEdit:focus {
+    border: 1px solid #007bff; 
+    background-color: #FFFFFF;
+}
+
+QDialog QLineEdit:focus {
+    border: 1px solid #0099FF; 
+
+}
+QPushButton {
+    padding: 8px 18px;
+    border: none;
+    border-radius: 6px; 
+    font-size: 15pt;
+    font-weight: 600;
+    min-width: 80px;
+}
+
+/* Nút Chính (OK/Lưu) */
+QPushButton#pushButton { 
+    background-color: #007bff; /* Xanh tươi tắn */
+    color: white;              /* Chữ trắng */
+    
+}
+
+QPushButton#pushButton:hover {
+    background-color: #0069d9;
+	border: 1px solid #CCCCCC;	
+}
+
+/* Nút Phụ (Cancel/Hủy Bỏ) */
+QPushButton#pushButton_2 { 
+    background-color: #E0E0E0; /* Màu xám RẤT NHẠT/SÁNG */
+    color: #191919;            /* Chữ TỐI/ĐEN */
+    
+}
+
+QPushButton#pushButton_2	:hover {
+    background-color: #CCCCCC;
+    border: 1px solid #191919;
+}</string>
+  </property>
+  <widget class="QLabel" name="label">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>40</y>
+     <width>58</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Title:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_2">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>80</y>
+     <width>58</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>ID:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_title">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>30</y>
+     <width>261</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_book_id">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>70</y>
+     <width>113</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_day_borrow">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>110</y>
+     <width>261</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_day_expired">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>150</y>
+     <width>261</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_quanlity">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>190</y>
+     <width>113</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_3">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>120</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Date Borrow:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_4">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>160</y>
+     <width>101</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Date Expired:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_5">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>200</y>
+     <width>71</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Quanlity:</string>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="spinBox">
+   <property name="geometry">
+    <rect>
+     <x>360</x>
+     <y>271</y>
+     <width>51</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QSpinBox {
+    /* Đảm bảo padding-right KHÔNG dành chỗ cho các nút mũi tên */
+   	background-color:white;
+	color:black;
+	font-size:17;
+
+}</string>
+   </property>
+   <property name="maximum">
+    <number>1000000000</number>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>300</x>
+     <y>330</y>
+     <width>116</width>
+     <height>32</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>return</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_6">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>240</y>
+     <width>81</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Extra day:</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_7">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>280</y>
+     <width>71</width>
+     <height>16</height>
+    </rect>
+   </property>
+   <property name="text">
+    <string>Extra fee:</string>
+   </property>
+  </widget>
+  <widget class="QLineEdit" name="lineEdit_extra_day">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>230</y>
+     <width>111</width>
+     <height>31</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QSpinBox" name="spinBox_cost">
+   <property name="geometry">
+    <rect>
+     <x>150</x>
+     <y>271</y>
+     <width>191</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">QSpinBox::up-button, QSpinBox::down-button {
+    /* Đặt chiều rộng và chiều cao về 0 để ẩn vùng nút */
+    width: 0px; 
+    height: 0px; 
+    
+    /* Đảm bảo không có viền phân cách nào hiển thị */
+    border: none;
+    
+    /* Đặt subcontrol-position ra khỏi vùng hiển thị nếu cần thiết */
+    subcontrol-position: none; 
+}
+
+/* Đảm bảo các mũi tên thực tế cũng không hiển thị */
+QSpinBox::up-arrow, 
+QSpinBox::down-arrow {
+    image: none; /* Không hiển thị hình ảnh mũi tên nào */
+    width: 0px; 
+    height: 0px; 
+}
+
+/* Quan trọng: Điều chỉnh padding của QSpinBox */
+QSpinBox {
+    /* Đảm bảo padding-right KHÔNG dành chỗ cho các nút mũi tên */
+   	background-color:white;
+	color:black;
+	
+	 
+
+
+}</string>
+   </property>
+   <property name="maximum">
+    <number>1000000000</number>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_2">
+   <property name="geometry">
+    <rect>
+     <x>160</x>
+     <y>330</y>
+     <width>118</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: #AAAAAA; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: #191919; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+    border: 1px solid #777777; 
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 8px; 
+    padding: 8px 18px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+    /* Màu nền: Xám đậm hơn */
+    background-color: #777777; 
+    
+    /* Chuyển màu chữ sang trắng để tăng độ tương phản trên nền đậm */
+    color: white; 
+    
+    /* Viền khi hover: Màu tối hẳn để nổi bật */
+    border: 1px solid #555555;
+}</string>
+   </property>
+   <property name="text">
+    <string>Cancel</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

@@ -1,0 +1,424 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>Total_Cart</class>
+ <widget class="QDialog" name="Total_Cart">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>453</width>
+    <height>549</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Dialog</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog{
+background-color:white;
+}</string>
+  </property>
+  <widget class="QFrame" name="frame">
+   <property name="geometry">
+    <rect>
+     <x>10</x>
+     <y>80</y>
+     <width>431</width>
+     <height>321</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">   
+QFrame{
+    background-color: #F8F8F8; 
+    /* Viền mờ (tùy chọn) */
+    border: 1px #757575;
+}</string>
+   </property>
+   <property name="frameShape">
+    <enum>QFrame::Shape::StyledPanel</enum>
+   </property>
+   <property name="frameShadow">
+    <enum>QFrame::Shadow::Raised</enum>
+   </property>
+   <widget class="QLabel" name="label_8">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>20</y>
+      <width>81</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #000000; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 14pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: normal;</string>
+    </property>
+    <property name="text">
+     <string>Customer:</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_9">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>40</y>
+      <width>111</width>
+      <height>21</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #000000; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 14pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: normal;</string>
+    </property>
+    <property name="text">
+     <string>Phone Numeber:</string>
+    </property>
+   </widget>
+   <widget class="QTableWidget" name="tableWidget">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>110</y>
+      <width>371</width>
+      <height>151</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QTableWidget {
+    /* Nền chung của bảng */
+    background-color: white; 
+    
+    /* Loại bỏ đường kẻ ô mặc định */
+gridline-color: transparent;    
+    /* Căn chỉnh chữ mặc định (Tùy chọn) */
+    font-size: 10pt;
+    
+    /* Chỉ hiển thị đường kẻ ngang giữa các hàng (Giống trong ảnh) */
+  
+}
+
+/* Đảm bảo các cell không có padding/margin mặc định quá lớn */
+QTableWidget::item {
+color:black;
+    
+}
+
+/* Ẩn tiêu đề hàng (Cột STT) nếu không dùng */
+QTableWidget QHeaderView::section:vertical {
+    border: none;
+}
+QHeaderView::section {
+    /* Nền tiêu đề trong suốt hoặc trắng */
+    background-color: transparent; 
+    
+    /* Màu chữ tiêu đề */
+    color: #343a40; 
+    
+    /* Chữ đậm */
+    font-weight: 700; 
+    
+    /* Kích thước chữ tiêu đề */
+    font-size: 10pt; 
+    
+    /* Loại bỏ viền trên, dưới, và phải */
+    border: none; 
+    
+    /* Đệm cho tiêu đề */
+
+}</string>
+    </property>
+    <attribute name="horizontalHeaderVisible">
+     <bool>true</bool>
+    </attribute>
+    <attribute name="horizontalHeaderCascadingSectionResizes">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="horizontalHeaderHighlightSections">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="horizontalHeaderStretchLastSection">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="verticalHeaderCascadingSectionResizes">
+     <bool>false</bool>
+    </attribute>
+    <attribute name="verticalHeaderStretchLastSection">
+     <bool>false</bool>
+    </attribute>
+    <column>
+     <property name="text">
+      <string>Title</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Status</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>Quantity</string>
+     </property>
+    </column>
+    <column>
+     <property name="text">
+      <string>price</string>
+     </property>
+    </column>
+   </widget>
+   <widget class="QLabel" name="label_total">
+    <property name="geometry">
+     <rect>
+      <x>30</x>
+      <y>280</y>
+      <width>221</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #66bb6a; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 18pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: normal;</string>
+    </property>
+    <property name="text">
+     <string>ti</string>
+    </property>
+   </widget>
+   <widget class="QFrame" name="frame_3">
+    <property name="geometry">
+     <rect>
+      <x>22</x>
+      <y>80</y>
+      <width>381</width>
+      <height>2</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QFrame {
+    /* Màu đen sâu của nền */
+    background-color: transparent; 
+    
+    /* Thiết lập màu sắc và độ dày của đường kẻ */
+    border: none;
+    border-top: 1px solid #555; /* Đường kẻ mỏng, màu xám nhạt */
+    
+    /* Đảm bảo nó không chiếm quá nhiều không gian theo chiều dọc */
+    min-height: 1px;
+    max-height: 1px;
+}</string>
+    </property>
+    <property name="frameShape">
+     <enum>QFrame::Shape::StyledPanel</enum>
+    </property>
+    <property name="frameShadow">
+     <enum>QFrame::Shadow::Raised</enum>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_cus">
+    <property name="geometry">
+     <rect>
+      <x>90</x>
+      <y>23</y>
+      <width>141</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color:#6c757d</string>
+    </property>
+    <property name="text">
+     <string>TextLabel</string>
+    </property>
+   </widget>
+   <widget class="QLabel" name="label_phone">
+    <property name="geometry">
+     <rect>
+      <x>130</x>
+      <y>43</y>
+      <width>121</width>
+      <height>16</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">color:#6c757d</string>
+    </property>
+    <property name="text">
+     <string>TextLabel</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QLabel" name="label_10">
+   <property name="geometry">
+    <rect>
+     <x>100</x>
+     <y>20</y>
+     <width>271</width>
+     <height>41</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #007bff; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 30pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: bold;</string>
+   </property>
+   <property name="text">
+    <string>ORDER CONFIRM</string>
+   </property>
+  </widget>
+  <widget class="QLabel" name="label_11">
+   <property name="geometry">
+    <rect>
+     <x>50</x>
+     <y>440</y>
+     <width>351</width>
+     <height>21</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">background-color:transparent; 
+    
+    /* Đảm bảo chữ vẫn hiển thị (Trắng sáng) */
+    color: #e74c3c; 
+    
+    /* Loại bỏ viền thừa (nếu có) */
+    border: none;
+
+    font-size: 14pt; /* Tăng kích thước chữ lên 11pt */
+    font-weight: bold;</string>
+   </property>
+   <property name="text">
+    <string>Bạn có chắc chắn muốn thanh toán đơn hàng này?</string>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton">
+   <property name="geometry">
+    <rect>
+     <x>320</x>
+     <y>500</y>
+     <width>116</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: #007bff; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: white; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+ 
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 8px; 
+    padding: 8px 18px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+    background-color: #0069d9;
+	border: 1px solid #CCCCCC;	
+}
+</string>
+   </property>
+   <property name="text">
+    <string>Buy</string>
+   </property>
+   <property name="autoDefault">
+    <bool>false</bool>
+   </property>
+   <property name="default">
+    <bool>true</bool>
+   </property>
+  </widget>
+  <widget class="QPushButton" name="pushButton_2">
+   <property name="geometry">
+    <rect>
+     <x>190</x>
+     <y>500</y>
+     <width>118</width>
+     <height>31</height>
+    </rect>
+   </property>
+   <property name="styleSheet">
+    <string notr="true">/* ======================================= */
+/* Nút Sort (objectName: sortButton) */
+/* ======================================= */
+QPushButton {
+    /* Màu nền cơ bản: Xám nhạt (Light Gray) */
+    background-color: #AAAAAA; 
+    
+    /* Màu chữ: Đen đậm hoặc xám đậm */
+    color: #191919; 
+    
+    /* Viền: Cùng màu nền, hoặc màu xám đậm hơn nhẹ để nổi */
+    border: 1px solid #777777; 
+    
+    /* Các thuộc tính định dạng chung */
+    border-radius: 8px; 
+    padding: 8px 18px;
+    font-size: 15pt;
+    font-weight: 600;
+}
+
+/* --------------------------------------- */
+/* Hiệu ứng khi rê chuột (Hover State) */
+/* --------------------------------------- */
+QPushButton:hover {
+    /* Màu nền: Xám đậm hơn */
+    background-color: #777777; 
+    
+    /* Chuyển màu chữ sang trắng để tăng độ tương phản trên nền đậm */
+    color: white; 
+    
+    /* Viền khi hover: Màu tối hẳn để nổi bật */
+    border: 1px solid #555555;
+}</string>
+   </property>
+   <property name="text">
+    <string>Cancel</string>
+   </property>
+  </widget>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
